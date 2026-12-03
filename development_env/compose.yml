@@ -5,17 +5,32 @@ services:
     ports:
       - '6379:6379'
     volumes:
-      - ./redis:/data
-    restart: unless-stopped
+      - redis:/data
 
   postgres:
     container_name: uni_project_postgres
     image: "postgres:latest"
+    user: 1000:1000
     ports:
     - 5432:5432
     volumes:
-      - ./postgres:/var/lib/postgresql
+      - postgres:/var/lib/postgresql
     environment:
       POSTGRES_USER: uni
       POSTGRES_PASSWORD: uni
       POSTGRES_DB: uni
+
+  caddy:
+    container_name: uni_project_caddy
+    image: caddy
+    network_mode: "host"
+    volumes:
+      - ../middleware:/etc/caddy
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  postgres:
+  redis:
+  caddy_data:
+  caddy_config:

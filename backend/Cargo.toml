@@ -17,8 +17,15 @@ openid = "0.25.0"
 reqwest = "0.13.5"
 
 # DB
+sea-orm = { version = "2.0.4", features = [
+    "sqlx-postgres",
+    "runtime-tokio-native-tls",
+    "macros",
+    "with-json",
+    "with-uuid",
+    "with-time",
+] }
 redis = { version = "1.7.1", features = ["tokio-comp"] }
-sea-orm = { version = "2.0.4", features = ["sqlx-postgres", "runtime-tokio-native-tls", "with-time", "with-json", "with-uuid", "macros"] }
 migration = { path = "migration" }
 
 # Crypto
